@@ -12,13 +12,13 @@ MAKEFUN_OUTPUT_DIR=out node main.ts --input path/to/snapshot.json
 
 - `--input` can be a snapshot file or a directory containing `snapshot.json` (defaults to `/input/snapshot.json`).
 - `--output` sets the output dir, or use `MAKEFUN_OUTPUT_DIR` (defaults to `/output`).
-- The program writes `board.json`, `data.js`, copies `dashboard/` and `screenshots/`, then writes `dossier.json` last via the vendored `buildDossier`. It self-validates the board (row count 200–260, unique ranks/slugs, monotonic non-increasing implied value, watchlist coverage, 5–6 farm steps of 40–400 chars each) and exits non-zero with a clear message on failure.
+- The program writes `board.json`, `data.js`, copies `dashboard/` and `screenshots/`, then writes `dossier.json` last via the vendored `buildDossier`. It self-validates the board (row count 100-4000, unique ranks/slugs, monotonic non-increasing implied value, watchlist coverage, 5–6 farm steps of 40–400 chars each) and exits non-zero with a clear message on failure.
 
 Open `out/dashboard/index.html` in a browser — it loads `out/data.js` and needs no network.
 
-![make.fun](https://make.fun/badge/token-radar-01.svg)
-![rank](https://make.fun/badge/token-radar-01/Tasonc/token-radar/rank.svg)
-![reward](https://make.fun/badge/token-radar-01/Tasonc/token-radar/reward.svg)
+[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Tasonc/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard)
+[![reward](https://make.fun/badge/token-radar-01/Tasonc/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
 
 ## Model summary
 
