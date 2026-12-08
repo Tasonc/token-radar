@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="shell">
+  <div class="brand">
+    <span class="accent-dot" aria-hidden="true"></span>
+    <h1>Token Radar</h1>
+    <span class="sub">Token Launch Radar &mdash; pre-token implied-value board</span>
+  </div>
+  <div class="meta" id="meta">
+    <span class="pill">Snapshot: <span id="asof"></span></span>
+    <span class="pill">Protocols scanned: <span id="n-scanned"></span></span>
+    <span class="pill">Pre-token ranked: <span id="n-ranked"></span></span>
+    <span class="pill">Watchlist covered: <span id="n-watchlist"></span> / <span id="n-watchlist-total"></span></span>
+  </div>
+</header>
+
+<div class="method" id="method">
+  <strong>Method.</strong> Implied value = TVL &times; category multiple &times; momentum &times; seasoning &times; breadth.
+  Category multiple = median mcap/tvL of live-token protocols in the same category (TVL &ge; $20M), shrunk toward the global median by sample size (weight n/(n+4)), capped to [0.02, 2.5]. Momentum clamps 7-day change to [&minus;25, +25]%. Seasoning rises from 0.80 (brand-new) to 1.15 (24+ months). Breadth adds 0.02 per extra chain, capped at 1.12. The board lists only protocols that record no token in the snapshot; token protocols are the comparables below.
+  <div class="mults" id="mults"></div>
+</div>
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Search protocol, category, chain&hellip;" aria-label="Search protocols">
+  <select id="f-category" aria-label="Filter by category"><option>All categories</option></select>
+  <select id="f-chain" aria-label="Filter by chain"><option>All chains</option></select>
+  <label class="toggle"><input type="checkbox" id="f-watchlist" aria-label="Watchlist only"> Watchlist only</label>
+  <label class="toggle">Min farmability <span id="farm-val">0</span><input type="range" id="f-farm" min="0" max="100" value="0" aria-label="Minimum farmability"></label>
+  <select id="f-sort" aria-label="Sort by"><option>Rank</option><option>TVL</option><option>Implied value</option><option>Farmability</option><option>7d change</option></select>
+  <span class="count" id="result-count"></span>
+</div>
+
+<div class="wrap" id="wrap">
+  <table id="board">
+    <thead>
+      <tr>
+        <th scope="col">Rank</th>
+        <th scope="col">Protocol</th>
+        <th scope="col">Category</th>
+        <th scope="col">Chains</th>
+        <th scope="col" class="num">TVL</th>
+        <th scope="col" class="num">7d change</th>
+        <th scope="col" class="num">Implied value</th>
+        <th scope="col" class="num">Multiple</th>
+        <th scope="col" class="num">Confidence</th>
+        <th scope="col" class="num">Farmability</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p id="empty" class="empty">No matching protocols.</p>
+</div>
+
+<details class="drawer" id="drawer">
+  <summary class="drawer-handle">Protocol details</summary>
+  <div class="drawer-body">
+    <button class="close-drawer" id="close-drawer">Close details</button>
+    <h2 id="d-name"></h2>
+    <p class="d-meta" id="d-meta"></p>
+    <p class="d-thesis" id="d-thesis"></p>
+    <div class="d-section">
+      <h3>Model breakdown</h3>
+      <div id="d-breakdown"></div>
+    </div>
+    <div class="d-section">
+      <h3>Category comparables (already launched)</h3>
+      <div id="d-comps"></div>
+    </div>
+    <div class="d-section">
+      <h3>Farm plan</h3>
+      <ol id="d-farm"></ol>
+    </div>
+    <div class="d-section">
+      <h3>Risk notes</h3>
+      <p id="d-risk"></p>
+    </div>
+  </div>
+</details>
+
+<section class="comparables" id="comparables">
+  <h2>Already launched &mdash; comparable pricing evidence by category</h2>
+  <p class="hint">Token-bearing protocols used to price each category. Not on the board.</p>
+  <div id="comp-list"></div>
+</section>
+
+<footer class="shell">
+  Data source: snapshot provided by the bounty (DefiLlama protocol list, fetched by the bounty kit). Implied value is this board's model claim, not a prediction or financial advice. Category multiples come from live-token comparables in the snapshot; the board itself holds only protocols that record no token in the snapshot. Farm plans describe usage patterns points programs have rewarded &mdash; they do not promise a token or an airdrop.
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
